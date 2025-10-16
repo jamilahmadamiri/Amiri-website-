@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jamil Ahmad Amiri | Cybersecurity Engineer</title>
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      background-color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #f472b6;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .navbar ul li a {
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .navbar ul li a:hover {
+      background-color: #334155;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #38bdf8;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    p {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      font-size: 1.1em;
+      color: #cbd5e1;
+    }
+
+    /* WHATSAPP BUTTON */
+    .whatsapp-btn {
+      display: inline-block;
+      background-color: #25D366;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 1.1em;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      background-color: #1ebe5b;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #1e293b;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #94a3b8;
+    }
+
+    /* RESPONSIVE STYLES */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .navbar ul {
+        flex-direction: column;
+        width: 100%;
+      }
+      .navbar ul li {
+        width: 100%;
+      }
+      .navbar ul li a {
+        display: block;
+        width: 100%;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .whatsapp-btn {
+        font-size: 1em;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">Jamil</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/93704068835" target="_blank">WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <h1>Jamil Ahmad Amiri</h1>
+    <h2>Cybersecurity Engineer</h2>
+    <p>I protect digital systems from cyber threats using penetration testing, network defense, and secure system design.</p>
+    <a class="whatsapp-btn" href="https://wa.me/93704068835" target="_blank">Message me on WhatsApp</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a cybersecurity specialist passionate about protecting people and systems from digital threats.  
+      My skills include ethical hacking, vulnerability assessment, SIEM management, and automation scripting.  
+      I constantly learn to stay ahead of hackers and help businesses build safer infrastructures.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:jamilahmadamiri6@gmail.com">jamilahmadamiri6@gmail.com</a></p>
+    <p>Phone: <a href="tel:+93704068835">+93 704 068 835</a></p>
+    <p>WhatsApp: <a href="https://wa.me/93704068835" target="_blank">Click to chat</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Jamil Ahmad Amiri | All rights reserved.
+  </footer>
+
+</body>
+</html>
