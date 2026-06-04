@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Jamil Ahmad Amiri | Advanced AI Terminal</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* THEME VARIABLES - same four sexy themes */
+    body {
+      font-family: 'Inter', 'Space Grotesk', sans-serif;
+      transition: background 0.4s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    body.theme-neon {
+      --bg-gradient: linear-gradient(145deg, #0a0f1f 0%, #0d1428 100%);
+      --card-bg: rgba(10, 20, 35, 0.75);
+      --text-primary: #e0f2fe;
+      --text-secondary: #a0f0ff;
+      --accent: #0ff;
+      --accent-glow: 0 0 12px rgba(0,255,255,0.4);
+      --bubble-user: linear-gradient(135deg, #00c9ff, #92fe9e);
+      --bubble-bot: rgba(20, 30, 55, 0.9);
+      --border-light: rgba(0, 255, 255, 0.3);
+      --input-bg: rgba(0, 20, 40, 0.8);
+      --placeholder-color: #6c8db0;
+    }
+    body.theme-purple {
+      --bg-gradient: linear-gradient(145deg, #1a0b2e 0%, #2a1240 100%);
+      --card-bg: rgba(30, 15, 55, 0.8);
+      --text-primary: #f0e6ff;
+      --text-secondary: #d9b8ff;
+      --accent: #c084fc;
+      --accent-glow: 0 0 12px rgba(192,132,252,0.5);
+      --bubble-user: linear-gradient(135deg, #a855f7, #7e22ce);
+      --bubble-bot: rgba(45, 25, 70, 0.9);
+      --border-light: rgba(192,132,252,0.4);
+      --input-bg: rgba(35, 20, 55, 0.8);
+      --placeholder-color: #b38fdd;
+    }
+    body.theme-peach {
+      --bg-gradient: linear-gradient(145deg, #fff0e6 0%, #ffe0cc 100%);
+      --card-bg: rgba(255, 245, 235, 0.85);
+      --text-primary: #4a2c2c;
+      --text-secondary: #b45f3b;
+      --accent: #ff8c5a;
+      --accent-glow: 0 0 10px rgba(255,140,90,0.3);
+      --bubble-user: linear-gradient(135deg, #ff9a6e, #ff6f4a);
+      --bubble-bot: rgba(255, 235, 215, 0.95);
+      --border-light: rgba(255, 140, 90, 0.4);
+      --input-bg: rgba(255, 250, 240, 0.9);
+      --placeholder-color: #bb7e5a;
+    }
+    body.theme-ocean {
+      --bg-gradient: linear-gradient(145deg, #d4f1f9 0%, #b8e1fc 100%);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --text-primary: #0a2f44;
+      --text-secondary: #1e6f9f;
+      --accent: #0284c7;
+      --accent-glow: 0 0 12px rgba(2,132,199,0.3);
+      --bubble-user: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      --bubble-bot: rgba(255, 255, 255, 0.9);
+      --border-light: rgba(2,132,199,0.3);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --placeholder-color: #5a7c9e;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+    }
+
+    .assistant-container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* theme selector */
+    .theme-selector {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .theme-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-primary);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--accent-glow);
+      border-color: var(--accent);
+    }
+    .theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .profile-header {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border-light);
+      transition: all 0.3s;
+    }
+    .profile-header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--text-secondary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .profile-badge {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .terminal-chat {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .chat-messages {
+      height: 450px;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      scroll-behavior: smooth;
+    }
+    .message {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      animation: fadeSlideUp 0.3s ease;
+    }
+    .message.user {
+      flex-direction: row-reverse;
+    }
+    .message .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .message.user .avatar {
+      background: var(--accent);
+      color: white;
+    }
+    .bubble {
+      max-width: 75%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+      background: var(--bubble-bot);
+      color: var(--text-primary);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+    .message.user .bubble {
+      background: var(--bubble-user);
+      color: white;
+      border-bottom-right-radius: 0.3rem;
+    }
+    .message.bot .bubble {
+      border-bottom-left-radius: 0.3rem;
+      border: 1px solid var(--border-light);
+    }
+    /* about me card style */
+    .about-card {
+      background: rgba(0,0,0,0.2);
+      border-radius: 1rem;
+      padding: 0.5rem 0.8rem;
+      margin-top: 0.3rem;
+      border-left: 3px solid var(--accent);
+    }
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 0.5rem 1rem;
+      background: var(--bubble-bot);
+      width: fit-content;
+      border-radius: 1.5rem;
+    }
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blinkTyping 1.2s infinite;
+    }
+    @keyframes blinkTyping {
+      0%, 60%, 100% { opacity: 0.3; transform: translateY(0);}
+      30% { opacity: 1; transform: translateY(-3px);}
+    }
+    .input-area {
+      padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 0.8rem;
+      background: inherit;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid var(--border-light);
+      border-radius: 2rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-area input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,255,255,0.1);
+    }
+    .input-area input::placeholder {
+      color: var(--placeholder-color);
+    }
+    .input-area button {
+      background: var(--accent);
+      border: none;
+      padding: 0 1.4rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-area button:hover {
+      filter: brightness(1.1);
+      transform: scale(0.97);
+    }
+    .lang-selector {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: var(--accent-glow);
+    }
+    .reset-lang {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: 0.2s;
+    }
+    .reset-lang:hover {
+      background: var(--accent);
+      color: white;
+    }
+    footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 680px) {
+      .bubble { max-width: 85%; }
+      .chat-messages { height: 380px; }
+      .theme-selector { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body class="theme-neon">
+<div class="assistant-container">
+  <div class="theme-selector">
+    <button class="theme-btn" data-theme="neon"><i class="fas fa-bolt"></i> Cyber Neon</button>
+    <button class="theme-btn" data-theme="purple"><i class="fas fa-moon"></i> Midnight Purple</button>
+    <button class="theme-btn" data-theme="peach"><i class="fas fa-sun"></i> Soft Peach</button>
+    <button class="theme-btn" data-theme="ocean"><i class="fas fa-water"></i> Ocean Breeze</button>
+  </div>
+
+  <div class="profile-header">
+    <h1><i class="fas fa-terminal"></i> Jamil Ahmad Amiri · AI Terminal</h1>
+    <div class="profile-badge">
+      <span><i class="fas fa-graduation-cap"></i> CS Student @ Kandahar University</span>
+      <span><i class="fas fa-code"></i> Tech Educator | Cybersecurity</span>
+      <span><i class="fas fa-globe"></i> Pashto · Dari · English</span>
+    </div>
+  </div>
+
+  <div id="langSelectorContainer" class="lang-selector">
+    <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+    <button class="lang-btn" data-lang="fa">🇦🇫 Dari (فارسی دری)</button>
+    <button class="lang-btn" data-lang="ps">🇦🇫 Pashto (پښتو)</button>
+  </div>
+
+  <div class="terminal-chat">
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        <div class="avatar"><i class="fas fa-robot"></i></div>
+        <div class="bubble">🌟 Select your preferred language above to start. I'll answer everything about Jamil's profile! (Education, skills, work, certifications, contact...)</div>
+      </div>
+    </div>
+    <div class="input-area" id="inputArea" style="opacity: 0.5; pointer-events: none;">
+      <input type="text" id="userInput" placeholder="Choose a language first..." disabled>
+      <button id="sendBtn" disabled><i class="fas fa-paper-plane"></i> Send</button>
+    </div>
+  </div>
+  <footer>
+    <i class="fas fa-comment-dots"></i> After language selection, a respectful greeting & "About Me" will appear.
+  </footer>
+</div>
+
+<script>
+  // ---------- Multilingual Q&A Data ----------
+  let currentLang = null;
+  let waitingForLanguage = true;
+  let expectingHowAreYouReply = false;   // after first greeting, we ask "how are you"
+  let aboutMeShown = false;              // once shown, normal Q&A mode
+
+  const chatMessagesDiv = document.getElementById('chatMessages');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const langContainer = document.getElementById('langSelectorContainer');
+
+  function addMessage(role, text, isHtml = false) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${role}`;
+    const avatarIcon = role === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+    if (isHtml) {
+      messageDiv.innerHTML = `<div class="avatar">${avatarIcon}</div><div class="bubble">${text}</div>`;
+    } else {
+      messageDiv.innerHTML = `<div class="avatar">${avatarIcon}</div><div class="bubble">${escapeHtml(text)}</div>`;
+    }
+    chatMessagesDiv.appendChild(messageDiv);
+    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  async function simulateTypingAndRespond(responseText, isHtmlContent = false) {
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message bot';
+    typingDiv.innerHTML = `<div class="avatar"><i class="fas fa-robot"></i></div><div class="typing-indicator"><span></span><span></span><span></span></div>`;
+    chatMessagesDiv.appendChild(typingDiv);
+    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    await new Promise(r => setTimeout(r, 550));
+    chatMessagesDiv.removeChild(typingDiv);
+    addMessage('bot', responseText, isHtmlContent);
+  }
+
+  // About Me content (rich, academic, respectful)
+  function getAboutMeHtml(lang) {
+    if (lang === 'en') {
+      return `
+        <div class="about-card">
+          <strong>📖 About Jamil Ahmad Amiri</strong><br>
+          🎓 <strong>Academic:</strong> 4th semester CS student at Kandahar University (Expected 2028). Top 12th grade (90.83%).<br>
+          💻 <strong>Tech Passion:</strong> Java, cybersecurity, digital literacy, and teaching.<br>
+          🧑‍🏫 <strong>Experience:</strong> Computer & English instructor, accountant at Kahir Khowa shop.<br>
+          🌍 <strong>Languages:</strong> Pashto (native), Dari, English (fluent).<br>
+          🎯 <strong>Mission:</strong> Bridge technology and education for community growth.<br>
+          📜 <strong>Certifications:</strong> Cyber Crime Investigation (Spyriot), Java, English Conversation.
+        </div>
+      `;
+    } else if (lang === 'fa') {
+      return `
+        <div class="about-card">
+          <strong>📖 درباره جمیل احمد امیری</strong><br>
+          🎓 <strong>تحصیلات:</strong> دانشجوی ترم چهارم کمپیوتر ساینس در دانشگاه قندهار (فراغت ۲۰۲۸). دیپلم دوازدهم با ۹۰.۸۳٪.<br>
+          💻 <strong>علاقه تخنیکی:</strong> جاوا، امنیت سایبری، سواد دیجیتال و تدریس.<br>
+          🧑‍🏫 <strong>تجربه:</strong> استاد کمپیوتر و انگلیسی، حسابدار در دوگاه کهیر خوآ.<br>
+          🌍 <strong>زبان‌ها:</strong> پشتو (مادری)، دری، انگلیسی (روان).<br>
+          🎯 <strong>هدف:</strong> پیوند تخنولوژی و آموزش برای رشد جامعه.<br>
+          📜 <strong>گواهی‌ها:</strong> آگاهی تحقیقات جرایم سایبری، جاوا، مکالمه انگلیسی.
+        </div>
+      `;
+    } else {
+      return `
+        <div class="about-card">
+          <strong>📖 د جمیل احمد امیری په اړه</strong><br>
+          🎓 <strong>زده کړې:</strong> د کندهار پوهنتون د کمپیوټر ساینس څلورم سمستر (۲۰۲۸). دوولسم ټولګی ۹۰.۸۳٪.<br>
+          💻 <strong>تخنیکي لیوالتیا:</strong> جاوا، سایبر امنیت، ډیجیټل سواد او تدریس.<br>
+          🧑‍🏫 <strong>تجربه:</strong> د کمپیوټر او انګلیسي ښوونکی، د کهیر خوآ دوکان کې حسابدار.<br>
+          🌍 <strong>ژبې:</strong> پښتو (مادري)، دري، انګلیسي (روانه).<br>
+          🎯 <strong>هدف:</strong> د ټولنې پرمختګ لپاره د تخنولوژي او زده کړې نښلول.<br>
+          📜 <strong>سندونه:</strong> د سایبر جرمونو روزنه، جاوا، انګلیسي خبرې.
+        </div>
+      `;
+    }
+  }
+
+  // Greeting + how are you (first message after language selection)
+  async function sendGreetingAndHowAreYou(lang) {
+    let greetingText = "";
+    let howText = "";
+    if (lang === 'en') {
+      greetingText = "✨ Welcome! It is an honor to have you here. Hope this day brings peace and positivity.";
+      howText = "How are you feeling today? 😊 (You can share your thoughts, and then information about Jamil Ahmad Amiri will be shared)";
+    } else if (lang === 'fa') {
+      greetingText = "✨ با احترام و خوشحالی به شما خوش آمدید! حضور شما برای ما بسیار ارزشمند است. امیدواریم امروزتان سرشار از آرامش، خوشحالی و انرژی مثبت باشد.";
+      howText = "🌿 امروز حالتان چطور است؟ 😊 احساسات خود را با ما شریک سازید، بعداً اطلاعات زیبایی درباره جمیل احمد اميري با شما در میان خواهیم گذاشت.";
+    } else {
+      greetingText = "✨ په ډېر درناوي او خوښۍ سره ښه راغلاست! ستاسو راتګ دلته زموږ لپاره ځانګړی ارزښت لري. هیله ده نن ورځ مو د سکون، خوشحالۍ او روښانتیا څخه ډکه وي.";
+      howText = "🌿 نن مو ورځ څنګه تېره سوه؟ 😊 خپل احساسات راسره شریک کړئ، وروسته به درته د جمیل احمد اميري په اړه یو ښکلی معلومات وړاندې کړو.";
+    }
+    await simulateTypingAndRespond(greetingText);
+    await simulateTypingAndRespond(howText);
+    expectingHowAreYouReply = true;
+  }
+
+  // After user replies to "how are you", show About Me
+  async function showAboutMe(lang) {
+    const aboutHtml = getAboutMeHtml(lang);
+    let introMsg = "";
+    if (lang === 'en') introMsg = "✨ That’s wonderful to hear! 🙏 It’s a pleasure to introduce Jamil Ahmad Amiri — a dedicated and passionate Computer Science student from Kandahar, Afghanistan, always curious to learn and grow.";
+    else if (lang === 'fa') introMsg ="✨ چه عالی! 🙏 با خوشحالی جمیل احمد امیری را معرفی می‌کنم — دانشجوی باانگیزه و پرشور رشته علوم کامپیوتر از قندهار، افغانستان، که همیشه مشتاق یادگیری و پیشرفت است.";
+    else introMsg = "✨ ډېر ښه! 🙏 په خوښۍ سره جمیل احمد امیری درپېژنم — د کمپیوټر ساینس یو هڅاند او لیواله زده کوونکی له کندهار، افغانستان څخه، چې تل د زده کړې او پرمختګ شوق لري.";;
+    await simulateTypingAndRespond(introMsg);
+    await simulateTypingAndRespond(aboutHtml, true);
+    aboutMeShown = true;
+    expectingHowAreYouReply = false;
+    // after about me, show a prompt that user can ask anything
+    let promptMsg = "";
+    if (lang === 'en') promptMsg = "💡 Now you can ask me anything about Jamil: education, work, skills, certifications, languages, or contact. Just type your question!";
+    else if (lang === 'fa') promptMsg = "💡 اکنون می‌توانید هر سوالی درباره جمیل بپرسید: تحصیلات، کار، مهارت‌ها، گواهی‌ها، زبان‌ها یا اطلاعات تماس.";
+    else promptMsg = "💡 اوس تاسو کولی شئ د جمیل په اړه هر څه وپوښتئ: زده کړې، کار، مهارتونه، سندونه، ژبې یا اړیکي.";
+    await simulateTypingAndRespond(promptMsg);
+  }
+
+  // Normal Q&A after about me
+  const responses = {
+    en: {
+      unknown: "I can answer questions about Jamil's background: education, teaching, accounting, skills (Java, MS Office, cybersecurity), certifications, languages, or contact. Please rephrase.",
+      education: "🎓 Jamil is in 4th semester of BSc Computer Science at Kandahar University (expected 2028). He completed 12th grade with 90.83% (A grade) from Shaheed Azimullah High School. Also holds an English Diploma (90%) and Windows/Office certification from KDOC.",
+      work: "💼 Jamil worked as an Accountant at Kahir Khowa AC Shop (2023-24), managing finances and inventory. He was a Computer Instructor (6 months) and English Instructor (5 months) at Hazrat Bilal Educational Center, teaching MS Office, digital literacy, and English conversation.",
+      skills: "🛠️ Technical skills: Java (basic), MS Office, Windows OS, digital literacy, cybersecurity awareness. Soft skills: teaching, communication, teamwork, adaptability. Also accounting/bookkeeping.",
+      certifications: "📜 Certifications: Cyber Crime Investigation Awareness (Spyriot Security, 2025, UK accredited), Introduction to Java (online), English Conversation (ARCS Youth Club), Windows & Office Package.",
+      languages: "🗣️ Jamil speaks Pashto (native), Dari (excellent), and English (excellent — spoken & written).",
+      contact: "📧 Email: jamilahmadamiri6@gmail.com  |  📞 Phone: +93 704 068 835  |  💬 WhatsApp available via the number.",
+      objective: "🎯 Career objective: A dedicated CS student passionate about leveraging technical skills in programming, cybersecurity and digital literacy, combined with trilingual communication to contribute in educational and tech-driven environments.",
+      name: "My name is Jamil Ahmad Amiri, a Computer Science student from Kandahar, Afghanistan."
+    },
+    fa: {
+      unknown: "لطفاً در مورد پیشینه جمیل بپرسید: تحصیلات، تدریس، حسابداری، مهارت‌ها (جاوا، آفیس، امنیت سایبری)، گواهی‌ها، زبان‌ها یا اطلاعات تماس.",
+      education: "🎓 جمیل در ترم چهارم لیسانس علوم کامپیوتر دانشگاه قندهار است (فراغت ۲۰۲۸). دیپلم دوازدهم را با درصد ۹۰.۸۳ (نمره A) از دبیرستان شهید عظیم‌الله گرفته است. همچنین دیپلم انگلیسی با نمره ۹۰٪ و گواهی ویندوز و آفیس از KDOC دارد.",
+      work: "💼 جمیل به عنوان حسابدار در مغازه کهیر خوآ (۲۰۲۳-۲۴) کار کرده، مدیریت مالی و انبار. همچنین به عنوان استاد کمپیوتر (۶ ماه) و استاد انگلیسی (۵ ماه) در مرکز تعلیمی حضرت بلال، تدریس آفیس، سواد دیجیتال و مکالمه انگلیسی داشته است.",
+      skills: "🛠️ مهارت‌های تخنیکی: جاوا (مقدماتی)، آفیس، ویندوز، سواد دیجیتال، آگاهی امنیت سایبری. مهارت‌های نرم: تدریس، ارتباطات، کار تیمی، تطابق‌پذیری. همچنین حسابداری و کتابداری.",
+      certifications: "📜 گواهی‌ها: آگاهی از تحقیقات جرایم سایبری (اسپایروت، ۲۰۲۵)، مقدمه بر جاوا، مکالمه انگلیسی (ARCS)، و بسته ویندوز و آفیس.",
+      languages: "🗣️ جمیل به زبان‌های پشتو (مادری)، دری (عالی) و انگلیسی (عالی) صحبت می‌کند.",
+      contact: "📧 ایمیل: jamilahmadamiri6@gmail.com  |  📞 تلفن: +93 704 068 835  |  واتساپ در دسترس است.",
+      objective: "🎯 هدف شغلی: دانشجوی متعهد CS با اشتیاق به استفاده از مهارت‌های تخنیکی در برنامه‌نویسی، امنیت سایبری و سواد دیجیتال، همراه با ارتباط سه‌زبانه برای کمک در محیط‌های آموزشی و تخنولوژیک.",
+      name: "من جمیل احمد امیری هستم، دانشجوی علوم کامپیوتر از قندهار، افغانستان."
+    },
+    ps: {
+      unknown: "مهرباني وکړئ د جمیل د مخینې په اړه وپوښتئ: زده کړې، تدریس، حسابدارۍ، مهارتونه (جاوا، دفتر، سایبر امنیت)، سندونه، ژبې او اړیکي.",
+      education: "🎓 جمیل د کندهار پوهنتون د کمپیوټر ساینس د لیسانس څلورم سمستر دی (تمه ۲۰۲۸). دوولسم ټولګی یې د ۹۰.۸۳٪ نمرې (A درجه) د شهید عظیم الله عالي لیسه څخه بشپړ کړی. د انګلیسي ډیپلوم (۹۰٪) او د وینډوز او دفتر سند هم لري.",
+      work: "💼 جمیل د کهیر خوآ دوکان کې د حسابدار په توګه کار کړی (۲۰۲۳-۲۴)، مالي چارې او انوینټري. همداراز د حضرت بلال تعلیمي مرکز کې د کمپیوټر ښوونکی (۶ میاشتې) او انګلیسي ښوونکی (۵ میاشتې) و، چې مایکروسافټ دفتر، ډیجیټل سواد او انګلیسي خبرې یې تدریس کولې.",
+      skills: "🛠️ تخنیکي مهارتونه: جاوا (بنسټیز)، MS دفتر، وینډوز OS، ډیجیټل سواد، د سایبر امنیت پوهاوی. نرم مهارتونه: تدریس، اړیکه، ټیم ورک، تطابق. همچنان حسابدارۍ.",
+      certifications: "📜 سندونه: د سایبر جرمونو تحقیقاتو روزنه (سپایروټ امنیت، ۲۰۲۵)، جاوا پیژندنه، د انګلیسي خبرو اترو سند (ARCS)، وینډوز او دفتر پیکج.",
+      languages: "🗣️ جمیل په پښتو (مادري)، دري (ډیر ښه) او انګلیسي (ډیر ښه) خبرې کوي.",
+      contact: "📧 برېښلیک: jamilahmadamiri6@gmail.com  |  📞 تلیفون: +93 704 068 835  |  وټس اپ شتون لري.",
+      objective: "🎯 د مسلک هدف: یو ژمن CS زده کوونکی چې د پروګرام کولو، سایبر امنیت او ډیجیټل سواد مهارتونو سره په ښوونیزو او تخنیکي چاپیریالونو کې د درې ژبو ارتباط له لارې مرسته وکړي.",
+      name: "زما نوم جمیل احمد امیری دی، د کندهار، افغانستان څخه د کمپیوټر ساینس زده کوونکی."
+    }
+  };
+
+  function getAnswerForQuery(query, lang) {
+    const q = query.toLowerCase();
+    const langData = responses[lang];
+    if (!langData) return "Please select a valid language.";
+    if (q.match(/hello|hi|hey|سلام|salam|په خیر|hallo/i)) return langData.greeting || "Hello!";
+    if (q.match(/education|study|university|school|تحصیل|زده کړې|پوهنتون/i)) return langData.education;
+    if (q.match(/work|experience|job|teaching|accountant|کار|تجربه|تدریس|حسابدار/i)) return langData.work;
+    if (q.match(/skill|ability|مهارت|توانایی/i)) return langData.skills;
+    if (q.match(/certification|certificate|course|گواهی|سند|کورس/i)) return langData.certifications;
+    if (q.match(/language|speak|ژبه|زبان|صحبت/i)) return langData.languages;
+    if (q.match(/contact|email|phone|whatsapp|تماس|ایمیل|تلیفون/i)) return langData.contact;
+    if (q.match(/objective|goal|career|هدف|مسلک/i)) return langData.objective;
+    if (q.match(/name|who are you|نوم|اسم/i)) return langData.name;
+    return langData.unknown;
+  }
+
+  async function processUserMessage(messageText) {
+    if (!currentLang) {
+      addMessage('bot', "⚠️ Please select a language first using the buttons above.");
+      return;
+    }
+    if (!messageText.trim()) return;
+    addMessage('user', messageText);
+    
+    // Special state: after language selection, we expect a reply to "how are you"
+    if (expectingHowAreYouReply && !aboutMeShown) {
+      // any reply is fine, then show about me
+      await showAboutMe(currentLang);
+      return;
+    }
+    
+    // Normal Q&A mode after about me shown
+    const answer = getAnswerForQuery(messageText, currentLang);
+    await simulateTypingAndRespond(answer);
+  }
+
+  async function setLanguage(langCode) {
+    currentLang = langCode;
+    waitingForLanguage = false;
+    expectingHowAreYouReply = false;
+    aboutMeShown = false;
+    userInput.disabled = false;
+    sendBtn.disabled = false;
+    document.getElementById('inputArea').style.opacity = '1';
+    document.getElementById('inputArea').style.pointerEvents = 'auto';
+    userInput.placeholder = currentLang === 'en' ? "Ask me about Jamil..." : (currentLang === 'fa' ? "سوال خود را بپرسید..." : "پوښتنه وکړئ...");
+    
+    langBtns.forEach(btn => {
+      const btnLang = btn.getAttribute('data-lang');
+      if (btnLang === langCode) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    
+    // Clear chat but keep initial maybe? Better to reset fully for fresh start
+    while (chatMessagesDiv.firstChild) {
+      chatMessagesDiv.removeChild(chatMessagesDiv.firstChild);
+    }
+    // Start the beautiful sequence: respectful greeting + how are you
+    await sendGreetingAndHowAreYou(langCode);
+  }
+
+  // Language selection listeners
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang');
+      setLanguage(lang);
+    });
+  });
+
+  sendBtn.addEventListener('click', async () => {
+    const msg = userInput.value.trim();
+    if (!msg) return;
+    userInput.value = '';
+    await processUserMessage(msg);
+  });
+
+  userInput.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const msg = userInput.value.trim();
+      if (!msg) return;
+      userInput.value = '';
+      await processUserMessage(msg);
+    }
+  });
+
+  // Reset language button
+  const resetBtn = document.createElement('button');
+  resetBtn.textContent = '⟳ Change Language';
+  resetBtn.className = 'reset-lang';
+  resetBtn.style.marginLeft = 'auto';
+  resetBtn.addEventListener('click', () => {
+    currentLang = null;
+    waitingForLanguage = true;
+    expectingHowAreYouReply = false;
+    aboutMeShown = false;
+    userInput.disabled = true;
+    sendBtn.disabled = true;
+    document.getElementById('inputArea').style.opacity = '0.5';
+    document.getElementById('inputArea').style.pointerEvents = 'none';
+    langBtns.forEach(btn => btn.classList.remove('active'));
+    while (chatMessagesDiv.firstChild) {
+      chatMessagesDiv.removeChild(chatMessagesDiv.firstChild);
+    }
+    addMessage('bot', "🌟 Select your preferred language above to start. I'll answer everything about Jamil's profile! (Education, skills, work, certifications, contact...)");
+    userInput.placeholder = "Choose a language first...";
+  });
+  langContainer.appendChild(resetBtn);
+
+  // Theme switching
+  const themeBtns = document.querySelectorAll('.theme-btn');
+  function setTheme(themeName) {
+    document.body.className = `theme-${themeName}`;
+    localStorage.setItem('selectedTheme', themeName);
+    themeBtns.forEach(btn => {
+      const btnTheme = btn.getAttribute('data-theme');
+      if (btnTheme === themeName) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+  const savedTheme = localStorage.getItem('selectedTheme');
+  if (savedTheme && ['neon','purple','peach','ocean'].includes(savedTheme)) {
+    setTheme(savedTheme);
+  } else {
+    setTheme('neon');
+  }
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-theme');
+      setTheme(theme);
+    });
+  });
+</script>
+</body>
+</html>
